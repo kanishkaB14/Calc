@@ -24,156 +24,113 @@ Validate the HTML and CSS code.
 Publish the website in Localhost.
 
 ## PROGRAM :
+dharsh.html
 ```
-<!DOCTYPE html>
 <html>
 <head>
-    <title>JavaScript Calculator</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #eaeaea;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-
-        .calculator {
-            background: #222;
-            padding: 20px;
-            width: 300px;
-            border-radius: 15px;
-        }
-
-        h2 {
-            text-align: center;
-            color: white;
-        }
-
-        #display {
-            width: 100%;
-            height: 50px;
-            font-size: 25px;
-            text-align: right;
-            margin-bottom: 15px;
-            padding: 10px;
-            box-sizing: border-box;
-            border-radius: 8px;
-        }
-
-        .buttons {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-        }
-
-        button {
-            padding: 18px;
-            font-size: 20px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #ccc;
-        }
-
-        .operator {
-            background: orange;
-        }
-
-        .clear {
-            background: red;
-            color: white;
-        }
-
-        .equal {
-            background: green;
-            color: white;
-        }
-    </style>
+    <title>Calculator</title>
+    <script src="dharsh.js"></script>
+    <link href="dharsh.css" rel="stylesheet">
 </head>
-
 <body>
-
-<div class="calculator">
-    <h2>Calculator</h2>
-
-    <input type="text" id="display" readonly>
-
-    <div class="buttons">
-        <button class="clear" onclick="clearDisplay()">C</button>
-        <button onclick="appendValue('(')">(</button>
-        <button onclick="appendValue(')')">)</button>
-        <button class="operator" onclick="appendValue('/')">÷</button>
-
-        <button onclick="appendValue('7')">7</button>
-        <button onclick="appendValue('8')">8</button>
-        <button onclick="appendValue('9')">9</button>
-        <button class="operator" onclick="appendValue('*')">×</button>
-
-        <button onclick="appendValue('4')">4</button>
-        <button onclick="appendValue('5')">5</button>
-        <button onclick="appendValue('6')">6</button>
-        <button class="operator" onclick="appendValue('-')">−</button>
-
-        <button onclick="appendValue('1')">1</button>
-        <button onclick="appendValue('2')">2</button>
-        <button onclick="appendValue('3')">3</button>
-        <button class="operator" onclick="appendValue('+')">+</button>
-
-        <button onclick="appendValue('0')">0</button>
-        <button onclick="appendValue('.')">.</button>
-        <button onclick="deleteValue()">DEL</button>
-        <button class="equal" onclick="calculate()">=</button>
+    <h1> KANISHKA B </h1> 
+    <h2> 26010203 </h2>
+    <div class="calculator">
+        <input type="text" id="t1" disabled>
+        <br><br>
+        <button onclick="AppendNumber('1')">1</button>
+        <button onclick="AppendNumber('2')">2</button>
+        <button onclick="AppendNumber('3')">3</button>
+        <button onclick="AC()">AC</button>
+        <br><br>
+        <button onclick="AppendNumber('4')">4</button>
+        <button onclick="AppendNumber('5')">5</button>
+        <button onclick="AppendNumber('6')">6</button>
+        <button onclick="AppendOperator('*')">X</button>
+        <br><br>
+        <button onclick="AppendNumber('7')">7</button>
+        <button onclick="AppendNumber('8')">8</button>
+        <button onclick="AppendNumber('9')">9</button>
+        <button onclick="AppendOperator('/')">/</button>
+        <br><br>
+        <button onclick="AppendNumber('0')">0</button>
+        <button onclick="AppendOperator('+')">+</button>
+        <button onclick="AppendOperator('-')">-</button>
+        <button onclick="result()">=</button>
     </div>
-</div>
-
-<script>
-    function appendValue(value) {
-        document.getElementById("display").value += value;
-    }
-
-    function clearDisplay() {
-        document.getElementById("display").value = "";
-    }
-
-    function deleteValue() {
-        let display = document.getElementById("display");
-        display.value = display.value.slice(0, -1);
-    }
-
-    function calculate() {
-        let display = document.getElementById("display");
-
-        try {
-            if (!/^[0-9+\-*/().\s]+$/.test(display.value)) {
-                throw new Error("Invalid expression");
-            }
-
-            let result = eval(display.value);
-
-            if (!Number.isFinite(result)) {
-                throw new Error("Invalid result");
-            }
-
-            display.value = result;
-        }
-        catch (error) {
-            display.value = "Error";
-        }
-    }
-</script>
-
 </body>
 </html>
 ```
+dharsh.css
+```
+body
+{
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(187, 0, 255);;
+}
+.calculator
+{
+    border: solid rgb(0, 0, 255);
+    border-width: 10px;
+    border-radius: 25px;
+    padding: 35px;
+    width: 220px;
+    text-align: center;
+    background-color: rgb(242, 128, 13);
+}
+input
+{
+    width: 210px;
+    height: 40px;
+    font-size: 22px;
+    text-align: right;
+    border-radius: 8px;
+    border: none;
+    background-color: white;
+}
+button
+{
+    width: 45px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: rgb(8, 139, 233);
+    color: rgb(245, 7, 7);
+    border: none;
+    font-size: 16px;
+}
+button:hover
+{
+    background-color: rgb(212, 13, 89) ;
+}
+```
+dharsh.js
+```
+function AppendNumber(x)
+{
+    document.getElementById('t1').value+=x;
+}
+function AppendOperator(y)
+{
+    document.getElementById('t1').value+=y;
+}
+function AC()
+{
+    document.getElementById('t1').value="";
+}
+function result()
+{
+    var expr=document.getElementById('t1').value;
+    document.getElementById('t1').value=eval(expr);
+}
+```
 
 ## OUTPUT:
-![alt text](<Screenshot 2026-12-05 215213.png>)
+![alt text](<Screenshot 2026-12-08 195558.png>)
 
 ## RESULT:
 The program for designing a standard calculator using HTML, CSS and JavaScript is executed successfully.
